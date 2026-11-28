@@ -393,16 +393,6 @@ h2 {
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
-.band-hero h2::after {
-    content: "";
-    display: block;
-    width: 60%;
-    height: 4px;
-    margin-top: 0.4rem;
-    background: var(--yellow);
-    border-radius: 2px;
-}
-
 .about-content {
     position: relative;
     z-index: 1;
