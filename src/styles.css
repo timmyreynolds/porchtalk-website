@@ -453,10 +453,13 @@ h2 {
 }
 
 .press-header {
+    background: none;
+    box-shadow: none;
     text-align: center;
-    margin-bottom: 1.75rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 3px solid var(--yellow);
+    margin: 0 auto 1.5rem;
+    padding-top: 0;
+    padding-bottom: 0;
+    max-width: 760px;
 }
 
 .press-header h3 {
