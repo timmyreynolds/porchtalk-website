@@ -373,13 +373,6 @@ h2 {
     border-radius: 12px 12px 0 0;
 }
 
-/* .band-hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(51, 39, 0, 0.75) 0%, rgba(51, 39, 0, 0) 70%);
-    pointer-events: none;
-} */
 
 .band-photo {
     display: block;
