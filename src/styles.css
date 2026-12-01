@@ -526,7 +526,7 @@ h2 {
     transform: translate(-50%, -50%);
     font-size: 3rem;
     font-weight: bold;
-    color: var(--orange);
+    color: var(--yellow);
     z-index: 10;
     pointer-events: none;
 }
