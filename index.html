@@ -8,13 +8,8 @@
     <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
-  <header>
-    <div class="header-content">
-        <div class="h1-container">
-            <img src="src/assets/pt_cursive.png" alt="Porch Talk" class="header-name">
-            <p class="tagline">Because the world needs more live music</p>
-        </div>
-    </div>
+  <header class="site-header">
+    <a href="#top" class="header-logo"><img src="src/assets/pt_cursive.png" alt="Porch Talk" class="header-name"></a>
     <nav>
         <ul>
             <li><a href="#about">About Us</a></li>
@@ -28,12 +23,13 @@
     </nav>
   </header>
 
+  <div class="hero" id="top">
+    <img src="src/assets/pt_laugh.jpg" alt="Porch Talk band members laughing together" class="hero-photo">
+  </div>
+
   <div class="container">
     <section id="about">
-        <div class="band-hero">
-            <img src="src/assets/slow-walk-pt.jpg" alt="Porch Talk band members" class="band-photo">
-            <h2>The Band</h2>
-        </div>
+        <h2>The Band</h2>
         <div class="about-content">
             <div class="about-text-wrapper">
                 <div class="pt-def">
@@ -111,6 +107,7 @@
         <article class="press-article">
             <header class="press-header">
                 <h3>Porch Talk at the Atrium</h3>
+                <p class="press-byline">Backstage Flash, Michael Emanuele</p>
                 <p class="press-dateline">Fort Collins, CO &bull; 11/27/2026</p>
             </header>
             <figure class="press-figure">
@@ -174,6 +171,11 @@
   </div>
 
   <footer>
+      <div class="footer-tagline">
+          <img src="src/assets/pt_bird.png" alt="" class="footer-bird" aria-hidden="true">
+          <p>Because the world needs more live music</p>
+          <img src="src/assets/pt_bird.png" alt="" class="footer-bird footer-bird--flip" aria-hidden="true">
+      </div>
       <p>&copy; 2025 Porch Talk. All rights reserved.</p>
       <div class="social-links">
           <a href="https://www.instagram.com/porchtalkband/">Instagram</a>
