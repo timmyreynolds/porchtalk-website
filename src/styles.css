@@ -357,6 +357,182 @@ h2 {
 .show-tag--upcoming { background: var(--green);      color: var(--cream); }
 .show-tag--past     { background: var(--gray-light); color: var(--gray-dark); }
 
+/* Gallery */
+.gallery-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.gallery-item {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--cream-dark);
+    box-shadow: var(--shadow-card);
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(var(--green-rgb) / 0.35);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover img,
+.gallery-item:focus-visible img {
+    transform: scale(1.06);
+}
+
+.gallery-item:hover::after,
+.gallery-item:focus-visible::after {
+    opacity: 1;
+}
+
+.gallery-item:focus-visible,
+.lightbox button:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+.gallery-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.pager-status {
+    min-width: 7rem;
+    text-align: center;
+    color: var(--dark-brown);
+    font-weight: bold;
+}
+
+.pager-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding-bottom: 0.2rem;
+    border: none;
+    border-radius: 50%;
+    background: var(--dark-teal);
+    color: var(--cream);
+    font-size: 2rem;
+    line-height: 1;
+    transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pager-btn:hover:not(:disabled) {
+    background: var(--orange);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-btn);
+}
+
+.pager-btn:disabled {
+    opacity: 0.3;
+}
+
+.pager-btn:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 1rem;
+    border: none;
+    background: rgba(20, 16, 0, 0.92);
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox[open] {
+    display: flex;
+}
+
+.lightbox-img {
+    max-width: calc(100% - 8rem);
+    max-height: calc(100% - 4rem);
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: var(--shadow-photo);
+}
+
+.lightbox-close,
+.lightbox-nav {
+    position: absolute;
+    background: rgb(252 247 235 / 0.15);
+    color: var(--cream);
+    border: none;
+    border-radius: 50%;
+    line-height: 1;
+    transition: background-color 0.2s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+    background: var(--orange);
+}
+
+.lightbox-close {
+    top: 1rem;
+    right: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 2rem;
+}
+
+.lightbox-nav {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3rem;
+    height: 3rem;
+    font-size: 2.5rem;
+    padding-bottom: 0.3rem;
+}
+
+.lightbox-prev { left: 1rem; }
+.lightbox-next { right: 1rem; }
+
+.lightbox-count {
+    position: absolute;
+    bottom: 1rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: var(--cream);
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+}
+
+body:has(.lightbox[open]) {
+    overflow: hidden;
+}
+
 /* About */
 .pt-def {
     background: var(--cream);
@@ -762,6 +938,25 @@ footer {
         grid-template-columns: 1fr;
         gap: 1rem;
     }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+
+    .lightbox-img {
+        max-width: 100%;
+        max-height: calc(100% - 7rem);
+    }
+
+    .lightbox-nav {
+        top: auto;
+        bottom: 0.75rem;
+        transform: none;
+    }
+
+    .lightbox-prev { left: 1rem; }
+    .lightbox-next { right: 1rem; }
 
     .merch-img {
         width: 60%;

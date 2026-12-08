@@ -14,8 +14,9 @@
         <ul>
             <li><a href="#about">About Us</a></li>
             <li><a href="#listen">Listen</a></li>
-            <li><a href="#shows">Shows</a></li>
             <li><a href="#press">Press</a></li>
+            <li><a href="#gallery">Photos</a></li>
+            <li><a href="#shows">Shows</a></li>
             <li><a href="#merch">Merch</a></li>
             <!-- TODO: Uncomment once epk.html is ready to publish -->
             <!-- <li><a href="epk.html">Press Kit</a></li> -->
@@ -97,11 +98,6 @@
         </div>
     </section>
 
-    <section id="shows">
-        <h2>Shows</h2>
-        <ul class="shows-list" id="shows-list"></ul>
-    </section>
-
     <section id="press">
         <h2>Press</h2>
         <article class="press-article">
@@ -130,6 +126,21 @@
                 </p>
             </div>
         </article>
+    </section>
+
+    <section id="gallery">
+        <h2>Photos</h2>
+        <ul class="gallery-grid" id="gallery-grid"></ul>
+        <div class="gallery-pager">
+            <button type="button" class="pager-btn" id="gallery-prev" aria-label="Previous page">&#8249;</button>
+            <span class="pager-status" id="gallery-status" aria-live="polite"></span>
+            <button type="button" class="pager-btn" id="gallery-next" aria-label="Next page">&#8250;</button>
+        </div>
+    </section>
+
+    <section id="shows">
+        <h2>Shows</h2>
+        <ul class="shows-list" id="shows-list"></ul>
     </section>
 
     <!-- TODO: New graphic design assets — swap in updated artwork from the designer.
@@ -182,6 +193,14 @@
       <p class="footer-email"><a href="mailto:porchtalkmusic@gmail.com">porchtalkmusic@gmail.com</a></p>
       <p class="copyright">&copy; 2026 Porch Talk</p>
   </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+      <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+      <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous photo">&#8249;</button>
+      <img class="lightbox-img" id="lightbox-img" alt="">
+      <button type="button" class="lightbox-nav lightbox-next" aria-label="Next photo">&#8250;</button>
+      <p class="lightbox-count" id="lightbox-count"></p>
+  </dialog>
 
   <script>
     // ─── Shows Data ───────────────────────────────────────────────────────────
@@ -237,6 +256,126 @@
     }
 
     renderShows(shows);
+
+    // ─── Photo Gallery ────────────────────────────────────────────────────────
+    // To add a photo: put the original in src/assets/media-grid/ and run
+    // `python3 tools/resize_media_grid.py`. Paste the array it prints over galleryPhotos.
+    const galleryPhotos = [
+      "0Y2A0011", "0Y2A0034", "0Y2A0056", "0Y2A0073", "0Y2A0087", "0Y2A0090", "0Y2A0116",
+      "0Y2A0136", "0Y2A0137", "0Y2A0147", "0Y2A0168", "0Y2A0176", "0Y2A0178", "0Y2A0198",
+      "0Y2A0202", "0Y2A9649", "0Y2A9658", "0Y2A9696", "0Y2A9719", "0Y2A9742", "0Y2A9762",
+      "0Y2A9792", "0Y2A9809", "0Y2A9855", "0Y2A9880", "0Y2A9898", "0Y2A9977",
+    ];
+    const GALLERY_PAGE_SIZE = 8;
+    const galleryPages = Math.ceil(galleryPhotos.length / GALLERY_PAGE_SIZE);
+    const galleryDir  = 'src/assets/media-grid';
+    const galleryGrid = document.getElementById('gallery-grid');
+    const galleryPrev = document.getElementById('gallery-prev');
+    const galleryNext = document.getElementById('gallery-next');
+    const lightbox    = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    let galleryPage = 0;
+    let lightboxIndex = 0;
+
+    function galleryAlt(i) {
+      return `Porch Talk live photo ${i + 1} of ${galleryPhotos.length}`;
+    }
+
+    function galleryPageIds(page) {
+      return galleryPhotos.slice(page * GALLERY_PAGE_SIZE, (page + 1) * GALLERY_PAGE_SIZE);
+    }
+
+    function preloadGalleryPage(page) {
+      if (page < 0 || page >= galleryPages) return Promise.resolve();
+      return Promise.all(galleryPageIds(page).map(id => {
+        const img = new Image();
+        img.src = `${galleryDir}/thumbs/${id}.webp`;
+        return img.decode().catch(() => {});
+      }));
+    }
+
+    function renderGalleryPage() {
+      const start = galleryPage * GALLERY_PAGE_SIZE;
+      galleryGrid.innerHTML = galleryPageIds(galleryPage).map((id, n) => `
+          <li>
+            <button type="button" class="gallery-item" data-index="${start + n}" aria-label="View photo ${start + n + 1}">
+              <img src="${galleryDir}/thumbs/${id}.webp" alt="${galleryAlt(start + n)}">
+            </button>
+          </li>`).join('');
+      galleryPrev.disabled = galleryPage === 0;
+      galleryNext.disabled = galleryPage === galleryPages - 1;
+      document.getElementById('gallery-status').textContent = `Page ${galleryPage + 1} of ${galleryPages}`;
+      preloadGalleryPage(galleryPage - 1);
+      preloadGalleryPage(galleryPage + 1);
+    }
+
+    // Wait (briefly) for the target page's images so the swap never shows empty tiles.
+    async function goToGalleryPage(page) {
+      const target = Math.max(0, Math.min(galleryPages - 1, page));
+      if (target === galleryPage) return;
+      galleryPage = target;
+      await Promise.race([preloadGalleryPage(target), new Promise(r => setTimeout(r, 1000))]);
+      if (galleryPage === target) renderGalleryPage();
+    }
+
+    function showLightboxPhoto(i) {
+      const n = galleryPhotos.length;
+      lightboxIndex = (i + n) % n;
+      lightboxImg.src = `${galleryDir}/full/${galleryPhotos[lightboxIndex]}.webp`;
+      lightboxImg.alt = galleryAlt(lightboxIndex);
+      document.getElementById('lightbox-count').textContent = `${lightboxIndex + 1} / ${n}`;
+      [lightboxIndex - 1, lightboxIndex + 1].forEach(j => {
+        new Image().src = `${galleryDir}/full/${galleryPhotos[(j + n) % n]}.webp`;
+      });
+    }
+
+    galleryGrid.addEventListener('click', e => {
+      const item = e.target.closest('.gallery-item');
+      if (!item) return;
+      showLightboxPhoto(Number(item.dataset.index));
+      lightbox.showModal();
+    });
+
+    lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+    lightbox.querySelector('.lightbox-prev').addEventListener('click', () => showLightboxPhoto(lightboxIndex - 1));
+    lightbox.querySelector('.lightbox-next').addEventListener('click', () => showLightboxPhoto(lightboxIndex + 1));
+
+    // Clicking the dim area around the photo (the dialog itself, not its children) closes it.
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
+
+    lightbox.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft')  showLightboxPhoto(lightboxIndex - 1);
+      if (e.key === 'ArrowRight') showLightboxPhoto(lightboxIndex + 1);
+    });
+
+    let touchStartX = null;
+    lightbox.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', e => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 50) showLightboxPhoto(lightboxIndex + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    galleryPrev.addEventListener('click', () => goToGalleryPage(galleryPage - 1));
+    galleryNext.addEventListener('click', () => goToGalleryPage(galleryPage + 1));
+
+    let gridTouchStart = null;
+    galleryGrid.addEventListener('touchstart', e => {
+      gridTouchStart = { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+    }, { passive: true });
+    galleryGrid.addEventListener('touchend', e => {
+      if (!gridTouchStart) return;
+      const dx = e.changedTouches[0].clientX - gridTouchStart.x;
+      const dy = e.changedTouches[0].clientY - gridTouchStart.y;
+      gridTouchStart = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goToGalleryPage(galleryPage + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    // After closing the lightbox, jump the grid to the page of the last photo viewed.
+    lightbox.addEventListener('close', () => goToGalleryPage(Math.floor(lightboxIndex / GALLERY_PAGE_SIZE)));
+
+    renderGalleryPage();
 
     // ─── Listen Tabs ──────────────────────────────────────────────────────────
     document.querySelectorAll('.tab-btn').forEach(btn => {
