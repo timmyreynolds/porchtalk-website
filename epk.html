@@ -16,7 +16,7 @@
   <header>
     <div class="header-content">
         <div class="h1-container">
-            <img src="src/assets/PorchTalk.png" alt="Porch Talk" class="header-name">
+            <img src="src/assets/epk/logo.webp" width="360" height="42" alt="Porch Talk" class="header-name">
             <p class="tagline">Electronic Press Kit</p>
         </div>
     </div>
@@ -44,9 +44,9 @@
     <section id="epk-photos">
         <h2>Photos</h2>
         <div class="photo-grid">
-            <img src="src/assets/pt_cover_photo.JPG" alt="Porch Talk" class="photo-thumb">
-            <img src="src/assets/pt_firstshow.jpg" alt="Porch Talk First Show" class="photo-thumb">
-            <img src="src/assets/bird_hat.jpg" alt="Porch Talk" class="photo-thumb">
+            <img src="src/assets/epk/cover-640.webp" data-full="src/assets/epk/cover-1800.webp" width="640" height="640" loading="lazy" decoding="async" alt="Porch Talk" class="photo-thumb">
+            <img src="src/assets/epk/firstshow-640.webp" data-full="src/assets/epk/firstshow-1200.webp" width="640" height="853" loading="lazy" decoding="async" alt="Porch Talk First Show" class="photo-thumb">
+            <img src="src/assets/epk/bird_hat.webp" width="512" height="512" loading="lazy" decoding="async" alt="Porch Talk" class="photo-thumb">
         </div>
 
         <div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:1000; align-items:center; justify-content:center; cursor:zoom-out;">
@@ -78,7 +78,7 @@
             const lightboxImg = document.getElementById('lightbox-img');
             document.querySelectorAll('.photo-thumb').forEach(img => {
                 img.addEventListener('click', () => {
-                    lightboxImg.src = img.src;
+                    lightboxImg.src = img.dataset.full || img.src;
                     lightboxImg.alt = img.alt;
                     lightbox.style.display = 'flex';
                 });
