@@ -262,29 +262,6 @@ h2 {
     box-shadow: var(--shadow-btn);
 }
 
-.demos-scroll {
-    max-height: 540px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding-right: 0.25rem;
-}
-
-.demos-scroll::-webkit-scrollbar {
-    width: 6px;
-}
-
-.demos-scroll::-webkit-scrollbar-track {
-    background: var(--dark-teal);
-    border-radius: 3px;
-}
-
-.demos-scroll::-webkit-scrollbar-thumb {
-    background: var(--yellow);
-    border-radius: 3px;
-}
-
 /* Booking CTA */
 .booking-cta {
     color: var(--cream);
