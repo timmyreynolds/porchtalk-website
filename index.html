@@ -8,14 +8,16 @@
     <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
+  <!-- Photo collage behind the Listen page; filled by "Listen Background" in the script. -->
+  <div class="listen-bg" id="listen-bg" aria-hidden="true"><div class="listen-bg-grid"></div></div>
+
   <header class="site-header">
-    <a href="#top" class="header-logo"><img src="src/assets/opt/pt_cursive.webp" width="360" height="83" alt="Porch Talk" class="header-name"></a>
+    <a href="#about" class="header-logo"><img src="src/assets/opt/pt_cursive.webp" width="360" height="83" alt="Porch Talk" class="header-name"></a>
     <nav>
         <ul>
-            <li><a href="#about">About Us</a></li>
+            <li><a href="#about">The Band</a></li>
             <li><a href="#listen">Listen</a></li>
             <li><a href="#press">Press</a></li>
-            <li><a href="#gallery">Photos</a></li>
             <li><a href="#shows">Shows</a></li>
             <li><a href="#merch">Merch</a></li>
             <!-- TODO: Uncomment once epk.html is ready to publish -->
@@ -24,7 +26,7 @@
     </nav>
   </header>
 
-  <div class="hero" id="top">
+  <div class="hero" id="hero">
     <img src="src/assets/opt/hero-1400.webp"
          srcset="src/assets/opt/hero-800.webp 800w, src/assets/opt/hero-1400.webp 1400w, src/assets/opt/hero-2048.webp 2048w"
          sizes="(max-width: 768px) 640px, 100vw"
@@ -49,35 +51,54 @@
                     Converging in Fort Collins, Porch Talk is a group of friends who've
                      traveled coast to coast to hang out in the now.
                     Bringing together a multitude of life experiences, influences, and styles,
-                    Porch Talk is built on having fun and loving to create.
-                    <br><br>
+                    Porch Talk is built on having fun and loving to create. With three hours of music to choose from, 
+                    every set is different with a tune for every mood.
+                </p>
+                <details class="about-more">
+                    <summary class="show-btn">a little more...</summary>
+                    <p class="about-text">
                     A four piece band made up of Timmy (guitar/vocals), Zane (guitar/vocals),
                     Kevin (drums), and John (bass/mandolin/vocals), each member contributes to
                     the vision of Porch Talk. The group is constantly writing new material and recording. 
                     Inspired by good conversations on a nice porch—often fueled by coffee, fresh air, 
                     and sunshine—their songs reflect everyday life and a love for creating. Porch Talk is simply themselves
                     and grateful to be part of the evolving Northern Colorado music scene.
-                </p>
+                    </p>
+                </details>
+            </div>
+        </div>
+        <div class="press-divider" aria-hidden="true"></div>
+
+        <div id="gallery">
+            <ul class="gallery-grid" id="gallery-grid"></ul>
+            <p class="band-booking">Contact <a href="mailto:porchtalkmusic@gmail.com">porchtalkmusic@gmail.com</a> for booking requests</p>
+            <div class="gallery-pager">
+                <button type="button" class="pager-btn" id="gallery-prev" aria-label="Previous page">&#8249;</button>
+                <span class="pager-status" id="gallery-status" aria-live="polite"></span>
+                <button type="button" class="pager-btn" id="gallery-next" aria-label="Next page">&#8250;</button>
             </div>
         </div>
     </section>
 
-    <section id="listen">
-        <h2>Listen</h2>
+    <section id="listen" aria-label="Listen">
         <div class="music-player">
-            <div class="listen-tab-bar">
-                <button class="tab-btn active" data-tab="release">Released</button>
-                <button class="tab-btn" data-tab="live">Live</button>
+            <div class="listen-block" id="listen-release">
+                <div class="listen-label">
+                    <h3 class="listen-heading">Released</h3>
+                </div>
+                <div class="embed-placeholder">
+                    <p class="embed-placeholder-text" role="status">Rocking tune loading...</p>
+                    <iframe title="Porch Talk on Spotify" style="border-radius:12px" data-src="https://open.spotify.com/embed/track/0JSaP76rMsb906wJbHh9La?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+                </div>
             </div>
 
-            <div class="tab-panel" id="tab-release">
-                <iframe title="Porch Talk on Spotify" style="border-radius:12px" data-src="https://open.spotify.com/embed/track/0JSaP76rMsb906wJbHh9La?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-            </div>
-
-            <div class="tab-panel hidden" id="tab-live">
-                <p class="listen-subtitle">Porch Talk at Dry Land Distillers — Live</p>
+            <div class="listen-block" id="listen-live">
+                <div class="listen-label">
+                    <h3 class="listen-heading">Live</h3>
+                    <p class="listen-subtitle">Porch Talk at Dry Land Distillers</p>
+                </div>
                 <div class="live-embed">
-                    <iframe title="Porch Talk live at Dry Land Distillers on SoundCloud" width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" data-src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2279624306&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+                    <iframe title="Porch Talk live at Dry Land Distillers on SoundCloud" width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" data-src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2279624306&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
                 </div>
             </div>
 
@@ -123,16 +144,6 @@
                 </p>
             </div>
         </article>
-    </section>
-
-    <section id="gallery">
-        <h2>Photos</h2>
-        <ul class="gallery-grid" id="gallery-grid"></ul>
-        <div class="gallery-pager">
-            <button type="button" class="pager-btn" id="gallery-prev" aria-label="Previous page">&#8249;</button>
-            <span class="pager-status" id="gallery-status" aria-live="polite"></span>
-            <button type="button" class="pager-btn" id="gallery-next" aria-label="Next page">&#8250;</button>
-        </div>
     </section>
 
     <section id="shows">
@@ -276,7 +287,7 @@
     document.getElementById('shows-reset').addEventListener('click', () => {
       showsVisible = showsStep();
       updateShowsVisibility();
-      document.getElementById('shows').scrollIntoView({ behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     showsMobile.addEventListener('change', () => {
       showsVisible = showsStep();
@@ -460,23 +471,15 @@
     renderGalleryPage();
     whenNearScreen(document.getElementById('gallery'), '300px', activateGallery);
 
-    // ─── Listen Tabs ──────────────────────────────────────────────────────────
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-            btn.classList.add('active');
-            const panel = document.getElementById('tab-' + btn.dataset.tab);
-            panel.classList.remove('hidden');
-            loadEmbeds(panel);
-        });
-    });
-
-    // Embeds carry their URL in data-src and only load when needed: the Spotify player when it nears
-    // the screen, the SoundCloud players the first time their tab is opened.
+    // ─── Listen Embeds ────────────────────────────────────────────────────────
+    // Embeds carry their URL in data-src and only load once their block nears the screen
+    // (i.e. the first time the Listen page is opened), so they're laid out at full size.
     function loadEmbeds(root) {
       const frames = hydrate(root);
       if (!frames.length) return;
+      // Frames inside an .embed-placeholder fade in over it once loaded; others get a "Loading…" note.
+      frames.forEach(frame => frame.addEventListener('load', () => frame.classList.add('loaded'), { once: true }));
+      if (root.querySelector('.embed-placeholder')) return;
       const note = document.createElement('p');
       note.className = 'embed-loading';
       note.setAttribute('role', 'status');
@@ -486,8 +489,53 @@
       frames.forEach(frame => frame.addEventListener('load', () => { if (--pending === 0) note.remove(); }, { once: true }));
     }
 
-    const releasePanel = document.getElementById('tab-release');
-    whenNearScreen(releasePanel, '200px', () => loadEmbeds(releasePanel));
+    document.querySelectorAll('.listen-block').forEach(block => {
+      whenNearScreen(block, '200px', () => loadEmbeds(block));
+    });
+
+    // ─── Listen Background ────────────────────────────────────────────────────
+    // Tiles every gallery thumbnail (shuffled, repeated as needed) into an oversized,
+    // tilted grid behind the Listen page. Built the first time Listen is opened.
+    const listenBgTile = 180; // px; keep in sync with --tile in styles.css
+    let listenBgFilled = false;
+
+    function fillListenBackground() {
+      if (listenBgFilled) return;
+      listenBgFilled = true;
+      // Grid is 150vmax square (see styles.css) so it still covers the screen when tilted.
+      const side  = Math.max(screen.width, screen.height, innerWidth, innerHeight) * 1.5;
+      const count = Math.ceil(side / listenBgTile) ** 2;
+      const order = [...galleryPhotos].sort(() => Math.random() - 0.5);
+      const grid  = document.querySelector('#listen-bg .listen-bg-grid');
+      grid.innerHTML = Array.from({ length: count }, (_, i) =>
+        `<img src="${galleryDir}/thumbs/${order[i % order.length]}.webp" alt="" decoding="async">`).join('');
+    }
+
+    // ─── Page Tabs ────────────────────────────────────────────────────────────
+    // Each section is its own page, picked by the URL hash (#about, #listen, ...).
+    // A hash naming something inside a page (e.g. #gallery) opens that page and jumps to it.
+    // No hash or an unknown one shows The Band. Hidden sections don't intersect,
+    // so their lazy embeds/photos load the first time the page is opened.
+    const pages = [...document.querySelectorAll('.container > section')];
+    const hero  = document.getElementById('hero');
+
+    function showPage() {
+      const target  = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+      const current = pages.find(p => p.contains(target)) || pages[0];
+      pages.forEach(p => { p.hidden = p !== current; });
+      hero.hidden = current !== pages[0];
+      document.body.dataset.page = current.id;
+      if (current.id === 'listen') fillListenBackground();
+      document.querySelectorAll('nav a').forEach(a => {
+        if (a.getAttribute('href') === '#' + current.id) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      if (target && target !== current) target.scrollIntoView({ behavior: 'instant' });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    window.addEventListener('hashchange', showPage);
+    showPage();
   </script>
 </body>
 </html>

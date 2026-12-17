@@ -103,6 +103,19 @@ nav a:hover {
     color: var(--dark-brown);
 }
 
+nav a[aria-current="page"] {
+    color: var(--dark-brown);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+}
+
+/* Only one page (section) is shown at a time; see "Page Tabs" in index.html. */
+section[hidden],
+.hero[hidden] {
+    display: none;
+}
+
 .header-name {
     width: 160px;
     height: 36px;
@@ -156,9 +169,6 @@ h2 {
 
 /* Listen */
 .music-player {
-    background: var(--blue);
-    padding: 2rem;
-    border-radius: 8px;
     text-align: center;
     color: var(--cream);
 }
@@ -187,52 +197,109 @@ h2 {
     box-shadow: var(--shadow-btn);
 }
 
-/* Listen Tabs */
-.listen-tab-bar {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-    position: relative;
-    align-items: center;
-}
-
-.tab-btn {
-    background-color: var(--dark-teal);
-    color: var(--cream);
-    border: none;
-    padding: 0.6rem 1.8rem;
-    border-radius: 25px;
-    font-size: 1rem;
-    font-weight: bold;
-    font-family: var(--font-sans);
-    cursor: url('../src/assets/pt_cursor.png'), auto;
-    transition: all 0.3s ease;
-}
-
-.tab-btn:hover {
-    background-color: var(--orange);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-btn);
-}
-
-.tab-btn.active {
-    background-color: var(--yellow);
-    color: var(--dark-brown);
-    box-shadow: var(--shadow-btn);
-}
-
-.tab-panel.hidden {
+/* Listen page background: tilted collage of gallery thumbnails */
+.listen-bg {
     display: none;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: var(--dark-brown);
+}
+
+body[data-page="listen"] .listen-bg {
+    display: block;
+}
+
+.listen-bg-grid {
+    --tile: 180px; /* keep in sync with listenBgTile in index.html */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150vmax;
+    height: 150vmax;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, var(--tile));
+    grid-auto-rows: var(--tile);
+    gap: 6px;
+    transform: translate(-50%, -50%) rotate(-8deg);
+}
+
+.listen-bg-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(1.3) contrast(1.05);
+}
+
+/* Listen sits straight on the photo collage: no card, only labels and players get backgrounds. */
+#listen {
+    background: none;
+    box-shadow: none;
+    border-left: none;
+    padding: 2rem 0;
+}
+
+.listen-label {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 1.5rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--cream) 88%, transparent);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.4);
+}
+
+/* Listen: Released and Live stacked */
+.listen-block + .listen-block {
+    margin-top: 2rem;
+}
+
+.listen-heading {
+    color: var(--dark-brown);
+    font-size: 1.6rem;
+    margin: 0;
 }
 
 .listen-subtitle {
-    font-size: 1.2rem;
-    margin-bottom: 0;
+    color: var(--green);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.listen-block iframe {
+    display: block;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.45);
+}
+
+/* Grey stand-in matching the Spotify player until it loads (Spotify's grey is #535353). */
+.embed-placeholder {
+    position: relative;
+    min-height: 152px;
+    border-radius: 12px;
+    background: var(--gray-dark);
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.45);
+}
+
+.embed-placeholder-text {
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-    pointer-events: none;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    color: var(--cream);
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+.embed-placeholder iframe {
+    position: relative;
+    box-shadow: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.embed-placeholder iframe.loaded {
+    opacity: 1;
 }
 
 .platform-links {
@@ -264,7 +331,12 @@ h2 {
 
 /* Booking CTA */
 .booking-cta {
-    color: var(--cream);
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--cream) 88%, transparent); /* same as .listen-label */
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.4);
+    color: var(--dark-brown);
     font-size: 1.2rem;
     margin-top: 1rem;
     margin-bottom: 0;
@@ -427,6 +499,22 @@ h2 {
     outline-offset: 2px;
 }
 
+.band-booking {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--green);
+}
+
+.band-booking a {
+    color: var(--dark-brown);
+}
+
+.band-booking a:hover {
+    color: var(--orange);
+}
+
 .gallery-pager {
     display: flex;
     align-items: center;
@@ -581,6 +669,26 @@ body:has(.lightbox[open]) {
 
 .about-content .about-text {
     padding: 0.5rem 0.5rem 0;
+}
+
+.about-more summary {
+    display: block;
+    width: fit-content;
+    margin: 1.5rem auto 0;
+    line-height: normal; /* as a <button> has; otherwise it inherits the description's 1.8 */
+    list-style: none;
+}
+
+.about-more summary::-webkit-details-marker {
+    display: none;
+}
+
+.about-more[open] summary {
+    display: none;
+}
+
+.about-more .about-text {
+    margin-top: 1.8em; /* one blank line, as the old <br><br> gave */
 }
 
 /* Press */
@@ -834,7 +942,7 @@ footer {
 .booking-cta a {
     display: inline;
     background: none;
-    color: var(--cream);
+    color: var(--dark-brown);
     font-size: inherit;
     font-weight: normal;
     padding: 0;
@@ -854,7 +962,7 @@ footer {
 
 .footer-email a:hover,
 .booking-cta a:hover {
-    color: var(--yellow);
+    color: var(--orange);
 }
 
 .social-links a:hover {
@@ -981,22 +1089,8 @@ footer {
         max-width: 250px;
     }
 
-    .music-player {
-        padding: 1.25rem;
-    }
-
-    .listen-tab-bar {
-        flex-wrap: wrap;
-    }
-
     .listen-subtitle {
-        position: static;
-        transform: none;
-        white-space: normal;
-        width: 100%;
-        order: 3;
         font-size: 1rem;
-        text-align: center;
     }
 }
 
